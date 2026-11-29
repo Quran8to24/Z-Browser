@@ -1,0 +1,13 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^node --input-type=module -e 'import fs from \"node:fs\"; const m=JSON\\.parse\\(fs\\.readFileSync\\(\"node_modules/@mercuryworkshop/scramjet-utils/dist/scramjet-utils\\.mjs\\.map\", \"utf8\"\\)\\); for \\(const suffix of \\[\"event-handler-plugin\\.ts\",\"alwaysLastBubble\\.ts\"\\]\\) \\{ const i=m\\.sources\\.findIndex\\(s=>s\\.endsWith\\(suffix\\)\\); console\\.log\\(`--- \\$\\{suffix\\} ---\\\\n\\$\\{m\\.sourcesContent\\[i\\]\\}`\\); \\}'$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node --check server\\.js$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "printf": true
+    }
+}

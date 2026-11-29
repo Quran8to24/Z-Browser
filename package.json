@@ -12,6 +12,13 @@
     "@mercuryworkshop/scramjet": "1.1.0",
     "@mercuryworkshop/scramjet-controller": "0.0.14",
     "@mercuryworkshop/scramjet-utils": "0.0.3",
-    "express": "4.22.3"
+    "approve": "^0.0.12",
+    "express": "4.22.3",
+    "https-proxy-agent": "^9.1.0",
+    "ls": "^1.0.0",
+    "npm": "^12.2.0",
+    "scripts": "^0.1.0",
+    "socks-proxy-agent": "^10.1.0",
+    "start": "^5.1.0"
   }
 }
