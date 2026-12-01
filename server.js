@@ -26,7 +26,7 @@ app.post("/api/reset", (_req, res) => {
 
 // Listen only on this machine's loopback interface.
 const PORT = process.env.PORT || 8240;
-const HOST = "127.0.0.1";
+const HOST = "0.0.0.0";
 
 const server = http.createServer(app);
 
