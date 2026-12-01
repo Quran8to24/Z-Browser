@@ -1,4 +1,5 @@
-import http from "node:http";
+import https from "node:https";
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import { bootstrap } from "@mercuryworkshop/proxy-bootstrap";
@@ -24,11 +25,15 @@ app.post("/api/reset", (_req, res) => {
   res.end();
 });
 
-// Listen only on this machine's loopback interface.
 const PORT = process.env.PORT || 8240;
 const HOST = "0.0.0.0";
 
-const server = http.createServer(app);
+const sslOptions = {
+  key: fs.readFileSync(new URL("./key.pem", import.meta.url)),
+  cert: fs.readFileSync(new URL("./cert.pem", import.meta.url)),
+};
+
+const server = https.createServer(sslOptions, app);
 
 server.on("upgrade", (req, socket, head) => {
   if (routeUpgrade(req, socket, head)) return;
@@ -36,5 +41,5 @@ server.on("upgrade", (req, socket, head) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Proxy server running at http://${HOST}:${PORT}`);
+  console.log(`Proxy server running at https://${HOST}:${PORT}`);
 });
