@@ -1,5 +1,4 @@
-import https from "node:https";
-import fs from "node:fs";
+import http from "node:http";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import { bootstrap } from "@mercuryworkshop/proxy-bootstrap";
@@ -12,7 +11,7 @@ app.use(express.static(publicDirectory));
 
 app.use((req, res, next) => {
   if (routeRequest(req, res)) return;
-  next(); // UNBLOCK YOUR FILES!
+  next();
 });
 
 app.post("/api/reset", (_req, res) => {
@@ -28,12 +27,7 @@ app.post("/api/reset", (_req, res) => {
 const PORT = process.env.PORT || 8240;
 const HOST = "0.0.0.0";
 
-const sslOptions = {
-  key: fs.readFileSync(new URL("./key.pem", import.meta.url)),
-  cert: fs.readFileSync(new URL("./cert.pem", import.meta.url)),
-};
-
-const server = https.createServer(sslOptions, app);
+const server = http.createServer(app);
 
 server.on("upgrade", (req, socket, head) => {
   if (routeUpgrade(req, socket, head)) return;
@@ -41,5 +35,5 @@ server.on("upgrade", (req, socket, head) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Proxy server running at https://${HOST}:${PORT}`);
+  console.log(`Proxy server running at http://${HOST}:${PORT}`);
 });
