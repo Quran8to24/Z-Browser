@@ -4,46 +4,125 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f3f2eb" />
-    <title>248000</title>
+    <meta name="theme-color" content="#153d24" />
+    <title>Classroom</title>
+    <link rel="icon" type="image/png" href="https://ssl.gstatic.com/classroom/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/index.css" />
     <script src="/bootstrap-init.js"></script>
   </head>
+
   <body>
+    <button
+      id="toggle-search"
+      type="button"
+      class="side-toggle"
+      aria-label="Toggle interface visibility"
+    >
+      Hide UI
+    </button>
+
     <header class="topbar">
-      <a class="brand" href="/" aria-label="Overpass home">
-        <span class="brand-mark" aria-hidden="true">O</span>
-        <span>overpass</span>
-      </a>
-      <span class="local-indicator"><span class="live-dot"></span> LOCAL SESSION</span>
+      <div class="tab-strip">
+        <div id="browser-tabs" class="browser-tabs" role="tablist" aria-label="Browser tabs"></div>
+        <button
+          id="new-tab"
+          class="new-tab-button"
+          type="button"
+          title="Open a new tab"
+          aria-label="Open a new tab"
+        >
+          +
+        </button>
+        <span class="local-indicator">
+          <span class="live-dot"></span> LOCAL SESSION
+        </span>
+      </div>
     </header>
 
     <main class="workspace">
       <section class="controls" aria-label="Proxy controls">
-        <form id="proxy-form" class="address-row">
-          <label class="address-label" for="proxy-address">GO TO</label>
-          <input id="proxy-address" name="address" type="text" autocomplete="url" spellcheck="false" placeholder="Enter a URL or search Google" aria-label="URL or Google search" />
-          <button class="go-button" type="submit">Go <span aria-hidden="true">↗</span></button>
-        </form>
+        <div class="search-controls">
+          <nav class="navigation-controls" aria-label="Page navigation">
+            <button id="browser-back" class="icon-button" type="button" aria-label="Go back" title="Go back" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+            </button>
+            <button id="browser-forward" class="icon-button" type="button" aria-label="Go forward" title="Go forward" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+            </button>
+            <button id="browser-reload" class="icon-button" type="button" aria-label="Reload page" title="Reload page" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4m-4 5a8 8 0 0 0 14.9 3M20 20v-4h-4" /></svg>
+            </button>
+          </nav>
+
+          <form id="proxy-form" class="address-row">
+            <input
+              id="proxy-address"
+              name="address"
+              type="text"
+              autocomplete="url"
+              spellcheck="false"
+              placeholder="Search Google or type a URL"
+              aria-label="URL or search"
+            />
+
+            <label class="visually-hidden" for="search-engine">
+              Search engine
+            </label>
+            <select id="search-engine" name="search-engine">
+              <option value="google">Google</option>
+              <option value="duckduckgo">DuckDuckGo</option>
+            </select>
+
+            <button class="go-button" type="submit">
+              Go
+            </button>
+          </form>
+
+          <span
+            id="browser-status"
+            class="browser-status"
+            role="status"
+            aria-live="polite"
+          >
+            Starting…
+          </span>
+
+          <button
+            id="save-sign-ins"
+            class="save-button"
+            type="button"
+            title="Save sign-in cookies in this browser and ask the browser to protect this site's saved data"
+          >
+            Save sign-ins
+          </button>
+
+          <button
+            id="clear-session"
+            class="clear-button"
+            type="button"
+            title="Clear this proxy's saved session data"
+          >
+            Clear session
+          </button>
+        </div>
+
       </section>
 
       <section class="browser" aria-label="Proxied website">
-        <div class="browser-bar">
-          <span class="browser-label">BROWSER</span>
-          <span id="browser-status" class="browser-status" role="status" aria-live="polite">Starting proxy…</span>
-          <button id="clear-session" class="clear-button" type="button" title="Clear this proxy's saved session data">Clear session</button>
-          <a id="open-proxied" class="proxy-tab-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open proxied in new tab <span aria-hidden="true">↗</span></a>
-          <a id="open-direct" class="direct-link" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Open directly <span aria-hidden="true">↗</span></a>
-        </div>
         <div id="frame-wrapper" class="frame-wrapper">
-          <iframe id="proxy-frame" title="Proxied website" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gamepad; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           <div id="error-panel" class="error-panel" hidden>
             <p class="error-kicker">NAVIGATION FAILED</p>
             <h1 id="error-title">This page could not be opened.</h1>
-            <p>Some sites limit proxy playback or embedded game controls. Try another destination or open the site directly.</p>
+            <p>
+              Some sites limit proxy playback or embedded game controls.
+              Try another destination or open the site directly.
+            </p>
           </div>
         </div>
       </section>
@@ -53,6 +132,7 @@
       <span>Scramjet-powered browsing</span>
       <span>Use only on networks where you have permission.</span>
     </footer>
+
     <script src="/index.js"></script>
   </body>
 </html>

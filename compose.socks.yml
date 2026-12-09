@@ -1,0 +1,17 @@
+services:
+  socks5:
+    build:
+      context: .
+      dockerfile: Dockerfile.socks5
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      SOCKS_USERNAME: ${SOCKS_USERNAME:-proxyuser}
+      SOCKS_BIND_HOST: ${SOCKS_BIND_HOST:-127.0.0.1}
+      SOCKS_EXTERNAL_INTERFACE: ${SOCKS_EXTERNAL_INTERFACE:-eth0}
+    secrets:
+      - socks_password
+
+secrets:
+  socks_password:
+    file: ./secrets/socks_password
