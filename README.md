@@ -43,3 +43,30 @@ docker compose -f compose.socks.yml up -d --build
 Connect a SOCKS5 client on the same host to `127.0.0.1:1080`, using username `proxyuser` and the password in `secrets/socks_password`. Set `SOCKS_USERNAME` in a `.env` file to use a different username. View logs with `docker compose -f compose.socks.yml logs -f socks5`; stop it with `docker compose -f compose.socks.yml down`.
 
 For remote clients, use a Linux VPS that supports inbound TCP and UDP. In `.env`, set `SOCKS_BIND_HOST=0.0.0.0` and set `SOCKS_EXTERNAL_INTERFACE` to the VPS's public network interface (find it with `ip route get 1.1.1.1`). Restrict the VPS firewall to your client IP and allow TCP/UDP port `1080` plus UDP ports `40000-40100`. Do not expose an unauthenticated SOCKS server. Codespaces port forwarding does not carry UDP, so this SOCKS service must run on a UDP-capable host for Xbox Cloud Gaming.
+Open [http://127.0.0.1:3030](http://127.0.0.1:3030) in a browser. The server binds to loopback only, so it is available on this machine and is not an open proxy on your network. Set `PORT` to change the port.
+Scramjet is experimental; some sites may block proxy playback, sign-in, or game input. Use the proxy only where you have permission, and follow the sites' terms of service.
+
+
+Step 1: Open codespace in this repository
+
+
+
+
+
+
+Step 2: Go to copilot and ask to install Node.js 20 or newer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Step 3: Run in the terminal: npm install npm start
